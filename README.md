@@ -65,10 +65,20 @@ python/proxy_list_normalize.py     # Parse mixed proxy list formats into proxy U
 python/proxy_retry_budget.py       # Classify proxy errors and retry with budget/backoff (password never logged)
 python/proxy_timeout_budget.py     # Split connect/read timeouts + job deadline through a proxy (no password logging)
 python/proxy_conditional_cache.py  # Conditional re-checks (ETag / If-None-Match, Last-Modified) with a local cache keyed by URL + exit country (no password logging)
+python/proxy_redirect_trace.py     # Trace HTTP redirects hop-by-hop through a proxy with loop and host guards
+python/proxy_split_routing.py      # Route selected domains through a proxy; send local and other hosts direct
+python/proxy_connection_pool.py    # Compare pooled keep-alive vs fresh connections over a proxy (requests/httpx)
+python/proxy_tls_connect_debug.py  # Diagnose HTTPS CONNECT, TLS, and CA errors through a proxy (password redacted)
+python/proxy_range_resume_download.py # Stream large downloads with HTTP Range resume and optional SHA-256 check
 curl/examples.sh                   # curl HTTP and SOCKS5 checks
 curl/http_vs_socks.sh              # same URL over HTTP, socks5, and socks5h
 curl/curl_check_validators.sh      # Show ETag / Last-Modified / Vary / Cache-Control of a public page through a proxy
 curl/curl_conditional_etag.sh      # Re-request with saved ETag via --etag-save / --etag-compare
+curl/curl_trace_redirects.sh       # Trace HTTP redirects through a proxy without printing credentials
+curl/curl_noproxy_examples.sh      # Show NO_PROXY and --noproxy rules for curl
+curl/curl_keepalive_examples.sh    # Compare keep-alive reuse vs a fresh proxy tunnel
+curl/curl_tls_connect_debug.sh     # Show HTTP CONNECT and TLS handshake details with Proxy-Authorization redacted
+curl/curl_range_resume_examples.sh # Inspect range headers and resume a download with curl -C -
 ```
 
 ## Notes
@@ -97,6 +107,11 @@ curl/curl_conditional_etag.sh      # Re-request with saved ETag via --etag-save 
 - [Phân loại lỗi và retry có ngân sách khi đi qua proxy dân cư (httpx)](https://ipvora.substack.com/p/phan-loai-loi-va-retry-co-ngan-sach) — code: `python/proxy_retry_budget.py`
 - [Tách timeout kết nối và timeout đọc khi đi qua proxy dân cư: connect, read, và deadline tổng](https://ipvora.hashnode.dev/t-ch-timeout-k-t-n-i-v-timeout-c-khi-i-qua-proxy-d-n-c-connect-read-v-deadline-t-ng) — code: `python/proxy_timeout_budget.py`
 - [Yêu cầu HTTP có điều kiện qua proxy dân cư: ETag, If-Modified-Since, 304 và cache cục bộ theo quốc gia IP thoát](https://ipvora.hashnode.dev/y-u-c-u-http-c-i-u-ki-n-qua-proxy-d-n-c-etag-if-modified-since-304-v-cache-c-c-b-theo-qu-c-gia-ip-tho-t) — code: `python/proxy_conditional_cache.py`, `curl/curl_check_validators.sh`, `curl/curl_conditional_etag.sh`
+- [Xử lý chuyển hướng HTTP (301/302/307/308) và geo-redirect qua proxy dân cư: theo dõi từng bước và chặn vòng lặp](https://ipvora.mataroa.blog/blog/xu-ly-chuyen-huong-http-301302307308-va-geo-redirect-qua-proxy-dan-cu-theo-doi-tung-buoc-va-chan-vong-lap/) — code: `python/proxy_redirect_trace.py`, `curl/curl_trace_redirects.sh`
+- [Định tuyến chọn lọc (split-routing) và quy tắc NO_PROXY khi dùng proxy dân cư trong curl và Python](https://ipvora.substack.com/p/inh-tuyen-chon-loc-split-routing) — code: `python/proxy_split_routing.py`, `curl/curl_noproxy_examples.sh`
+- [Quản lý connection pool và HTTP keep-alive khi dùng proxy dân cư trong Python (requests và httpx)](https://ipvora.substack.com/p/quan-ly-connection-pool-va-http-keep) — code: `python/proxy_connection_pool.py`, `curl/curl_keepalive_examples.sh`
+- [Gỡ lỗi đường hầm HTTPS (HTTP CONNECT), lỗi TLS/SSL và chứng chỉ CA khi đi qua proxy dân cư trong Python và curl](https://ipvora.substack.com/p/go-loi-uong-ham-https-http-connect) — code: `python/proxy_tls_connect_debug.py`, `curl/curl_tls_connect_debug.sh`
+- [Tải tệp lớn, HTTP Range (206) và nối tiếp tải dở (resume) qua proxy dân cư trong Python và curl](https://ipvora.substack.com/p/tai-tep-lon-http-range-206-va-noi) — code: `python/proxy_range_resume_download.py`, `curl/curl_range_resume_examples.sh`
 
 ---
 
